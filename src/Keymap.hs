@@ -19,7 +19,7 @@ newKeyBindings myConf =
       font = getFont myConf
       modMask = getModMask myConf
       terminal = getTerminal myConf
-   in [ ((modMask, xK_apostrophe), spawn "terminal"),
+   in [ ((modMask, xK_apostrophe), spawn terminal),
         ((modMask, xK_c), changeDir promptConf),
         ((modMask, xK_f), withFocused (sendMessage . maximizeRestore)),
         ((modMask, xK_g), promptSearchBrowser (greenXPConfig {font = font}) quteBrowser google),
