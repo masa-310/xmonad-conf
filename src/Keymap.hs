@@ -1,6 +1,6 @@
 module Keymap (applyCustomKeyBindings) where
 
-import Config (MyConfig, getFont, getModMask, getPromptConf)
+import Config (MyConfig, getFont, getModMask, getPromptConf, getTerminal)
 import Data.Map as Map
 import Memo (launchMemo)
 import XMonad
@@ -18,7 +18,9 @@ newKeyBindings myConf =
   let promptConf = getPromptConf myConf
       font = getFont myConf
       modMask = getModMask myConf
-   in [ ((modMask, xK_c), changeDir promptConf),
+      terminal = getTerminal myConf
+   in [ ((modMask, xK_quoteleft), spawn "terminal"),
+        ((modMask, xK_c), changeDir promptConf),
         ((modMask, xK_f), withFocused (sendMessage . maximizeRestore)),
         ((modMask, xK_g), promptSearchBrowser (greenXPConfig {font = font}) quteBrowser google),
         ((modMask, xK_d), spawn "rofi -show run"),
@@ -31,7 +33,7 @@ newKeyBindings myConf =
         ((modMask .|. shiftMask, xK_z), spawn "wezterm-gui start --class __temp-term-bottom"),
         ((modMask, xK_3), spawn "maim -s ~/Screenshots/$(date +%Y-%m-%dT%T).png"),
         ((modMask .|. shiftMask, xK_3), spawn "file=${HOME}/Screenshots/$(date +%Y-%m-%dT%T).png && maim -s $file && drawing $file"),
-        ((modMask , xK_4), spawn "maim -s | xclip -selection clipboard -t image/png"),
+        ((modMask, xK_4), spawn "maim -s | xclip -selection clipboard -t image/png"),
         ((modMask .|. shiftMask, xK_4), spawn "maim -s | xclip -selection clipboard -t image/png && drawing -c"),
         ((modMask, xK_5), spawn "peek"),
         ((noModMask, xK_F1), spawn "notify-send -h string:x-canonical-private-synchronous:audio \"Volume: \" -h int:value:\"`pamixer -t && pamixer --get-volume`\""),
@@ -44,7 +46,7 @@ newKeyBindings myConf =
 removalKeyBindings :: MyConfig -> [(ButtonMask, KeySym)]
 removalKeyBindings myConf =
   let modMask = getModMask myConf
-  in [ ]
+   in []
 
 applyCustomKeyBindings :: MyConfig -> XConfig l -> XConfig l
 applyCustomKeyBindings myConfig xconfig =
